@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Market Daily Brief 设置</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/settings.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="kicker">MARKET DAILY BRIEF</p>
+      <h1>日报设置</h1>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="button secondary" id="openReports">打开报告目录</button>
+      <button type="button" class="icon-button" id="closeServer" title="关闭设置服务" aria-label="关闭设置服务">×</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="section-nav" aria-label="设置分区">
+      <a href="#general">基本设置</a>
+      <a href="#email">邮件发送</a>
+      <a href="#youtube">YouTube</a>
+      <a href="#portfolio">可选持仓</a>
+      <div class="privacy-note">
+        <strong>只留在本机</strong>
+        <p>配置保存在当前 Windows 用户目录。邮箱应用密码由 DPAPI 加密，不写入项目文件。</p>
+      </div>
+    </nav>
+
+    <main class="settings">
+      <section id="general" class="settings-section">
+        <div class="section-title">
+          <span>01</span>
+          <div><p>GENERAL</p><h2>基本设置</h2></div>
+        </div>
+        <div class="form-grid two">
+          <label>
+            <span>日报标题</span>
+            <input id="reportTitle" type="text" maxlength="60">
+          </label>
+          <label>
+            <span>本地时区</span>
+            <input id="timeZone" type="text" placeholder="Asia/Shanghai">
+          </label>
+        </div>
+        <div class="toggle-row">
+          <label><input id="createPdf" type="checkbox"><span>同时生成 A4 PDF</span></label>
+          <label><input id="openAfterGenerate" type="checkbox"><span>生成后自动打开 HTML</span></label>
+          <label><input id="showMacroNews" type="checkbox"><span>显示重要宏观新闻</span></label>
+        </div>
+      </section>
+
+      <section id="email" class="settings-section">
+        <div class="section-title">
+          <span>02</span>
+          <div><p>DELIVERY</p><h2>邮件发送</h2></div>
+        </div>
+        <label class="master-toggle">
+          <input id="emailEnabled" type="checkbox">
+          <span><strong>生成日报后自动发送</strong><small>未启用时，程序只在本机生成 HTML 和 PDF。</small></span>
+        </label>
+        <div class="form-grid three">
+          <label>
+            <span>邮箱服务</span>
+            <select id="emailProvider">
+              <option value="gmail">Gmail</option>
+              <option value="outlook">Outlook</option>
+              <option value="custom">自定义 SMTP</option>
+            </select>
+          </label>
+          <label>
+            <span>发件邮箱</span>
+            <input id="emailUsername" type="email" autocomplete="username">
+          </label>
+          <label>
+            <span>收件邮箱</span>
+            <input id="emailTo" type="text" placeholder="可以填写多个，用逗号分隔">
+          </label>
+          <label>
+            <span>应用密码</span>
+            <input id="emailPassword" type="password" autocomplete="new-password" placeholder="留空表示不修改">
+            <small id="passwordStatus">尚未保存密码</small>
+          </label>
+          <label>
+            <span>邮件标题前缀</span>
+            <input id="subjectPrefix" type="text">
+          </label>
+          <label class="checkbox-field">
+            <input id="attachPdf" type="checkbox">
+            <span>附加 PDF</span>
+          </label>
+        </div>
+        <div class="form-grid three custom-smtp" id="customSmtp">
+          <label><span>SMTP 主机</span><input id="smtpHost" type="text"></label>
+          <label><span>端口</span><input id="smtpPort" type="number" min="1" max="65535"></label>
+          <label class="checkbox-field"><input id="smtpSecure" type="checkbox"><span>直接使用 TLS</span></label>
+        </div>
+        <label class="clear-secret"><input id="clearPassword" type="checkbox"><span>删除本机已保存的邮箱密码</span></label>
+        <div class="inline-actions">
+          <button type="button" class="button secondary" id="testEmail">保存并测试邮件</button>
+          <a href="https://support.google.com/accounts/answer/185833" target="_blank" rel="noreferrer">Gmail 应用密码说明</a>
+        </div>
+      </section>
+
+      <section id="youtube" class="settings-section">
+        <div class="section-title">
+          <span>03</span>
+          <div><p>CREATOR INTELLIGENCE</p><h2>YouTube 频道</h2></div>
+        </div>
+        <label class="master-toggle">
+          <input id="youtubeEnabled" type="checkbox">
+          <span><strong>在日报中加入频道观察</strong><small>基础模式只依据可读取字幕，不会根据标题猜测观点。</small></span>
+        </label>
+        <div class="preset-row" id="presetChannels"></div>
+        <div class="list-editor" id="channelList"></div>
+        <button type="button" class="add-button" id="addChannel">+ 添加自定义频道</button>
+        <div class="analysis-settings">
+          <label>
+            <span>语义分析模式</span>
+            <select id="analysisMode">
+              <option value="basic">基础字幕摘录（无需模型）</option>
+              <option value="ollama">本地 Ollama 深度分析</option>
+            </select>
+          </label>
+          <label class="ollama-field">
+            <span>Ollama 模型</span>
+            <input id="ollamaModel" type="text" placeholder="qwen2.5:7b">
+          </label>
+          <label class="ollama-field">
+            <span>Ollama 地址</span>
+            <input id="ollamaUrl" type="url">
+          </label>
+        </div>
+        <p class="field-note">公开视频能否分析取决于字幕可用性。没有字幕时只显示标题和时间，并明确标注不生成观点。</p>
+      </section>
+
+      <section id="portfolio" class="settings-section">
+        <div class="section-title">
+          <span>04</span>
+          <div><p>OPTIONAL PORTFOLIO</p><h2>可选持仓</h2></div>
+        </div>
+        <label class="master-toggle">
+          <input id="portfolioEnabled" type="checkbox">
+          <span><strong>显示我的持仓</strong><small>不填写时，整个持仓区会从日报中消失。</small></span>
+        </label>
+        <div class="holding-header" aria-hidden="true"><span>股票代码</span><span>股数</span><span>平均成本（USD）</span><span></span></div>
+        <div class="list-editor holdings" id="holdingList"></div>
+        <button type="button" class="add-button" id="addHolding">+ 添加持仓</button>
+      </section>
+    </main>
+  </div>
+
+  <footer class="actionbar">
+    <div id="status" role="status">正在读取本机配置…</div>
+    <div>
+      <button type="button" class="button secondary" id="saveConfig">保存设置</button>
+      <button type="button" class="button primary" id="generatePreview">保存并生成日报</button>
+    </div>
+  </footer>
+
+  <script src="/settings.js"></script>
+</body>
+</html>

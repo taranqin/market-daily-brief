@@ -1,0 +1,20 @@
+# Local user data and secrets
+.local/
+config.json
+*.dpapi
+*.secret
+*.key
+*.pem
+
+# Generated output and caches
+reports/
+cache/
+runtime/
+*.pdf
+
+# Tooling
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+coverage/
