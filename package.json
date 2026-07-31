@@ -1,6 +1,6 @@
 {
   "name": "market-daily-brief",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "A privacy-first, double-click Windows app for Chinese US-market daily briefs.",
   "type": "commonjs",
